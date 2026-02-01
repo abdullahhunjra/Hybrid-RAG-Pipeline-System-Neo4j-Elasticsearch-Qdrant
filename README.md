@@ -17,15 +17,31 @@ This project implements a **state-of-the-art hybrid retrieval system** that inte
 - **Graph QA** for relationship questions ("Who appoints the Prime Minister?")
 - **Hybrid Retrieval** (Vector + BM25 + Reranking) for content questions ("Explain fundamental rights")
 
-### Why Multi-Modal Retrieval?
+### The Document: Pakistan Constitution
+
+This system is built for the **Constitution of Pakistan** - a complex legal document with:
+- **307 Articles** across 12 Parts
+- Hierarchical structure (Parts → Chapters → Articles)
+- Dense legal terminology
+- Complex entity relationships (President appoints X, Parliament elects Y)
+
+### Why 3 Pipelines for Legal Documents?
+
+| Query Type | Challenge | Best Pipeline |
+|------------|-----------|---------------|
+| "Explain Article 91" | Need semantic understanding | **Vector Search** |
+| "Article 91" (exact) | Need precise keyword match | **BM25 Search** |
+| "Who appoints judges?" | Need relationship lookup | **Knowledge Graph** |
+
+Legal documents have **diverse query patterns** - a single retrieval method fails:
 
 | Single Retrieval | Problem |
 |------------------|---------|
-| Vector only | Misses exact keyword matches |
-| BM25 only | Misses semantic similarity |
-| Graph only | Can't answer open-ended questions |
+| Vector only | Misses exact article references ("Article 91") |
+| BM25 only | Misses semantic queries ("rights of citizens") |
+| Graph only | Can't answer open-ended explanations |
 
-**Solution**: Combine all three with intelligent routing.
+**Solution**: Combine all three with intelligent routing that picks the right pipeline per query.
 
 ---
 
